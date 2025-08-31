@@ -6,7 +6,7 @@
 /*   By: bcili <bcili@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 20:14:03 by bcili             #+#    #+#             */
-/*   Updated: 2025/08/31 02:04:14 by bcili            ###   ########.fr       */
+/*   Updated: 2025/08/31 03:27:24 by bcili            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,13 +48,14 @@ void	check_last_char(t_shell *shell)
 		|| shell->commands_array[len_ar][0] == '\0')
 		return ;
 	last_char = shell->commands_array[len_ar][0];
-	if (last_char == '|' || last_char == '<' || last_char == '>' || shell->commands_array[0][0] == '|')
+	if (last_char == '|' || last_char == '<' || last_char == '>'
+		|| shell->commands_array[0][0] == '|')
 	{
 		shell->stop = 1;
-			if (cmd_data->parsed_command[0][0] == '|')
-				syntax_error(shell, cmd_data->parsed_command[0]);
-			else
-				syntax_error(shell, cmd_data->parsed_command[len_arr]);
+		if (shell->commands_array[0][0] == '|')
+			syntax_error(shell, shell->commands_array[0]);
+		else
+			syntax_error(shell, shell->commands_array[len_ar]);
 	}
 }
 
@@ -73,7 +74,6 @@ void	check_token(t_shell *shell)
 		last_char = cmd_data->parsed_command[len_arr][0];
 		if (last_char == '|' || last_char == '<' || last_char == '>')
 		{
-			printf("xxx\n");
 			shell->stop = 1;
 			if (cmd_data->parsed_command[0][0] == '|')
 				syntax_error(shell, cmd_data->parsed_command[0]);

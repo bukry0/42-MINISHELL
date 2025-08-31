@@ -63,38 +63,6 @@ void	handle_redir(t_shell *ptr, int type)
 	}
 }
 
-int	open_file(t_cmddat *cmd_struct, int redir_index,
-	int open_flags, int permission_mode)
-{
-	int		*target_file;
-	char	*filename;
-
-	if (get_type(cmd_struct->parsed_command[redir_index]) == 1)
-		target_file = &(cmd_struct->infile);
-	if (get_type(cmd_struct->parsed_command[redir_index]) == 3
-		|| get_type(cmd_struct->parsed_command[redir_index]) == 4)
-		target_file = &(cmd_struct->outfile);
-	if (*target_file > 1)
-	{
-		if (close(*target_file) == -1)
-			printf("Error while attempting to close a file\n");
-	}
-	filename = cmd_struct->parsed_command[redir_index + 1];
-	if (!filename)
-		return (syntax_error(NULL, filename), 1);
-	if (permission_mode != 0)
-		*target_file = open(filename, open_flags, permission_mode);
-	else
-		*target_file = open(filename, open_flags);
-	if (*target_file == -1)
-	{
-		g_exitstatus = 1;
-		print_err_msg(filename, "No such file or directory");
-		return (1);
-	}
-	return (0);
-}
-
 int	get_flags(int type)
 {
 	if (type == 1 || type == 2)

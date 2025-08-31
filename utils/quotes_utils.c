@@ -6,7 +6,7 @@
 /*   By: bcili <bcili@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 07:17:31 by bcili             #+#    #+#             */
-/*   Updated: 2025/08/31 01:17:49 by bcili            ###   ########.fr       */
+/*   Updated: 2025/08/31 03:12:04 by bcili            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,6 @@ char	*prepare_trimmed_buffer(t_shell *shell, char *input)
 
 	if (!input)
 		return (NULL);
-
 	quote_count = malloc_len(input);
 	if (quote_count == -1)
 		return (NULL);

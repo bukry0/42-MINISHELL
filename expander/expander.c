@@ -6,7 +6,7 @@
 /*   By: bcili <bcili@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 03:53:33 by bcili             #+#    #+#             */
-/*   Updated: 2025/08/31 01:02:47 by bcili            ###   ########.fr       */
+/*   Updated: 2025/08/31 03:56:17 by bcili            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,8 @@ char	*find_env_value(t_shell *shell, char **str_ref, t_exp *exp)
 		}
 		else
 		{
-			exp->variable_length = get_len_var(*str_ref, exp->current_index + 1);
+			exp->variable_length = get_len_var(*str_ref,
+					exp->current_index + 1);
 			sub_str = create_sub_var(*str_ref, exp->current_index,
 					shell->envp, exp->variable_length);
 			if (!sub_str)
@@ -81,8 +82,6 @@ char	*expand_var(t_shell *shell, char *str, int i)
 	exp->d_quote = 0;
 	exp->current_index = i;
 	exp->variable_length = 0;
-	if (ft_strcmp(str, "$") && ft_strlen(str) == 3)
-		return (str);
 	str = handle_expansion(shell, str, exp);
 	return (str);
 }

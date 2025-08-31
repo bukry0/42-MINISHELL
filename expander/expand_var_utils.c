@@ -6,7 +6,7 @@
 /*   By: bcili <bcili@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 03:53:37 by bcili             #+#    #+#             */
-/*   Updated: 2025/08/30 23:23:44 by bcili            ###   ########.fr       */
+/*   Updated: 2025/08/31 03:50:01 by bcili            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ ssize_t	get_len_var(char *str, int i)
 
 	count = 0;
 	while (str[i] && !ft_isspace(str[i]) && str[i] != '\"' && str[i] != '\''
-		&& ft_isalnum(str[i]) && str[i] != '_')
+		&& (ft_isalnum(str[i]) || str[i] == '_'))
 	{
 		count++;
 		i++;

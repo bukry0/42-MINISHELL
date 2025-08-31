@@ -6,7 +6,7 @@
 /*   By: bcili <bcili@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 06:10:32 by bcili             #+#    #+#             */
-/*   Updated: 2025/08/29 15:17:59 by bcili            ###   ########.fr       */
+/*   Updated: 2025/08/31 03:11:49 by bcili            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,9 +40,7 @@ int	open_fd_redir(t_shell *shell, t_cmddat *cmd_struct, int i, int type)
 
 	open_flags = get_flags(type);
 	permission_mode = get_permission_mode(type);
-
 	trim_quotes(shell);
-
 	if (type == 1)
 		cmd_struct->file_open_flag = open_file(cmd_struct,
 				i, open_flags, permission_mode);
@@ -51,7 +49,6 @@ int	open_fd_redir(t_shell *shell, t_cmddat *cmd_struct, int i, int type)
 	else
 		cmd_struct->file_open_flag = open_file(cmd_struct,
 				i, open_flags, permission_mode);
-
 	return (0);
 }
 

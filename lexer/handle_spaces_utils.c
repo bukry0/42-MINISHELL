@@ -6,7 +6,7 @@
 /*   By: bcili <bcili@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 01:17:16 by bcili             #+#    #+#             */
-/*   Updated: 2025/08/29 17:08:24 by bcili            ###   ########.fr       */
+/*   Updated: 2025/08/31 03:09:45 by bcili            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,4 +72,3 @@ int	check_in_quote(char *str, int index)
 	}	
 	return (in_single || in_double);
 }
-	

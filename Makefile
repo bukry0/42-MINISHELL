@@ -21,6 +21,7 @@ SRC =	minishell.c \
 		garbage/garbage_lib.c \
 		garbage/grbg_itoa.c \
 		redirections/handle_redirections.c \
+		redirections/redir_utils.c \
 		lexer/handle_spaces.c \
 		lexer/handle_spaces_utils.c \
 		redirections/heredoc.c \
